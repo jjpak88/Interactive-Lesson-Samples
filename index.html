@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Miracle Court</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body
+    style="margin: 0; padding: 0; background-color: #F8FAFC; display: flex; align-items: center; justify-content: center; min-height: 100vh;">
+
+    <style>
+        /* Scoped to Unique ID */
+        #virtual-court-sim-101 {
+            --primary: #1E293B;
+            /* Slate 800 */
+            --primary-light: #F1F5F9;
+            --accent: #B45309;
+            /* Bronze/Gold */
+            --accent-light: #FEF3C7;
+            --surface: #FFFFFF;
+            --background: #F8FAFC;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 25px -5px rgb(0 0 0 / 0.1);
+            --shadow-hover: 0 20px 25px -5px rgb(0 0 0 / 0.15);
+
+            font-family: 'Inter', sans-serif;
+            color: var(--text-main);
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        #virtual-court-sim-101 * {
+            box-sizing: border-box;
+        }
+
+        @keyframes revealUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        #virtual-court-sim-101>* {
+            opacity: 0;
+        }
+
+        #virtual-court-sim-101 .header-section {
+            animation: revealUp 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #virtual-court-sim-101 .scenario-card {
+            animation: revealUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+        }
+
+        #virtual-court-sim-101 .choices-section {
+            animation: revealUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 400ms forwards;
+        }
+
+        #virtual-court-sim-101 .header-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        #virtual-court-sim-101 .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        #virtual-court-sim-101 h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 0.5rem 0;
+            line-height: 1.2;
+        }
+
+        #virtual-court-sim-101 .subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        #virtual-court-sim-101 .scenario-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #virtual-court-sim-101 .scenario-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        #virtual-court-sim-101 .scenario-text {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        #virtual-court-sim-101 .choice-button {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            text-align: left;
+            transition: all 300ms cubic-bezier(0.22, 1, 0.36, 1);
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        #virtual-court-sim-101 .choice-button:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        #virtual-court-sim-101 .choice-button:active {
+            transform: scale(0.99);
+        }
+
+        #virtual-court-sim-101 .choice-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 300ms ease;
+        }
+
+        #virtual-court-sim-101 .choice-button:hover .choice-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        #virtual-court-sim-101 .choice-content {
+            flex: 1;
+        }
+
+        #virtual-court-sim-101 .choice-title {
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+            color: var(--primary);
+        }
+
+        #virtual-court-sim-101 .choice-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Intro State - Full Screen */
+        #virtual-court-sim-101 .intro-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            overflow: hidden;
+            background: #0F172A;
+            animation: fadeIn 600ms ease-out forwards;
+        }
+
+        #virtual-court-sim-101 .intro-hero-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.65;
+        }
+
+        #virtual-court-sim-101 .intro-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem 2rem 3.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.65) 50%, transparent 100%);
+            text-align: center;
+        }
+
+        #virtual-court-sim-101 .intro-container.hidden {
+            display: none;
+        }
+
+        #virtual-court-sim-101 #scene2-view,
+        #virtual-court-sim-101 #scene3-view,
+        #virtual-court-sim-101 #scene4-view,
+        #virtual-court-sim-101 #scene5-view,
+        #virtual-court-sim-101 #scene6-view {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 90;
+            overflow-y: auto;
+            background: #0F172A;
+        }
+
+        #virtual-court-sim-101 #scene2-view.active,
+        #virtual-court-sim-101 #scene3-view.active,
+        #virtual-court-sim-101 #scene4-view.active,
+        #virtual-court-sim-101 #scene5-view.active,
+        #virtual-court-sim-101 #scene6-view.active {
+            display: block;
+            animation: fadeIn 500ms ease-out forwards;
+        }
+
+        #virtual-court-sim-101 .scene-bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #virtual-court-sim-101 .scene-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+            z-index: 1;
+        }
+
+        #virtual-court-sim-101 .scene-header-dark h1 {
+            color: #FFFFFF;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        #virtual-court-sim-101 .scene-header-dark .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        #virtual-court-sim-101 .scene-header-dark .pill-badge {
+            background: rgba(255,255,255,0.15);
+            color: #FEF3C7;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Result State */
+        #virtual-court-sim-101 .result-container {
+            display: none;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            animation: fadeIn 500ms ease-out forwards;
+        }
+
+        #virtual-court-sim-101 .result-container.active {
+            display: block;
+        }
+
+        #virtual-court-sim-101 .result-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem auto;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #virtual-court-sim-101 .result-icon.warning {
+            background: #FEF2F2;
+            color: #DC2626;
+        }
+
+        #virtual-court-sim-101 .result-icon.success {
+            background: #F0FDF4;
+            color: #16A34A;
+        }
+
+        #virtual-court-sim-101 .result-icon.neutral {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        #virtual-court-sim-101 .result-badge {
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* Intro text overrides for dark background */
+        #virtual-court-sim-101 .intro-content .result-icon {
+            background: rgba(255,255,255,0.15);
+            color: #FEF3C7;
+            margin: 0 auto 1.25rem;
+        }
+
+        #virtual-court-sim-101 .intro-content .result-title {
+            color: white;
+            font-size: 2.25rem;
+        }
+
+        #virtual-court-sim-101 .intro-content .result-text {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.75rem;
+        }
+
+        #virtual-court-sim-101 .intro-content .audio-btn {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(8px);
+        }
+
+        #virtual-court-sim-101 .intro-content .audio-btn:hover {
+            background: rgba(255,255,255,0.22);
+            transform: translateY(-2px);
+        }
+
+        #virtual-court-sim-101 .intro-content .audio-btn.playing {
+            background: rgba(180, 83, 9, 0.5);
+        }
+
+        #virtual-court-sim-101 .intro-content .audio-btn-label {
+            color: white;
+        }
+
+        #virtual-court-sim-101 .intro-content .audio-btn.playing .audio-btn-label {
+            color: #FEF3C7;
+        }
+
+        #virtual-court-sim-101 .intro-content .audio-btn-icon {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        #virtual-court-sim-101 .intro-content .audio-btn.playing .audio-btn-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        #virtual-court-sim-101 .result-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        #virtual-court-sim-101 .result-text {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 1.125rem;
+            margin-bottom: 2.5rem;
+        }
+
+        #virtual-court-sim-101 .reset-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 200ms ease;
+            box-shadow: 0 4px 6px -1px rgba(30, 41, 59, 0.2);
+        }
+
+        #virtual-court-sim-101 .reset-btn:hover {
+            background: #0F172A;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(30, 41, 59, 0.3);
+        }
+
+        /* Audio Buttons */
+        #virtual-court-sim-101 .audio-btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 380px;
+            margin: 0 auto 2rem auto;
+        }
+
+        #virtual-court-sim-101 .audio-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            background: var(--primary-light);
+            border: none;
+            padding: 0.875rem 1.25rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            text-align: left;
+            transition: all 200ms cubic-bezier(0.22, 1, 0.36, 1);
+            width: 100%;
+        }
+
+        #virtual-court-sim-101 .audio-btn:hover {
+            background: #E2E8F0;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        #virtual-court-sim-101 .audio-btn.playing {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        #virtual-court-sim-101 .audio-btn-icon {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            color: var(--primary);
+            transition: all 200ms ease;
+        }
+
+        #virtual-court-sim-101 .audio-btn.playing .audio-btn-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        #virtual-court-sim-101 .audio-btn-label {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        #virtual-court-sim-101 .audio-btn.playing .audio-btn-label {
+            color: var(--accent);
+        }
+
+        #virtual-court-sim-101 .audio-btn-wrapper {
+            width: 100%;
+            margin-bottom: 0.75rem;
+        }
+
+        #virtual-court-sim-101 .reflection-panel {
+            display: none;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(59, 130, 246, 0.02));
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.5rem;
+            margin-top: 0.5rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 400ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #virtual-court-sim-101 .reflection-panel.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #virtual-court-sim-101 .reflection-panel h4 {
+            font-size: 0.9375rem;
+            color: var(--primary);
+            margin: 0 0 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        #virtual-court-sim-101 .reflection-panel p {
+            font-size: 0.9375rem;
+            color: var(--text);
+            margin: 0;
+            line-height: 1.5;
+        }
+    </style>
+
+    <div id="virtual-court-sim-101">
+        <!-- Intro Audio -->
+        <audio id="intro-audio-1" preload="auto">
+            <source src="Miracle Court App Introduction- Updated Version.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="intro-audio-2" preload="auto">
+            <source src="Miracle Court App-Voice Guided Trial Introduction .mp3" type="audio/mpeg">
+        </audio>
+        <audio id="scene2-audio-1" preload="auto">
+            <source src="Voice Guided Trial-The Prosecution-1 .mp3" type="audio/mpeg">
+        </audio>
+        <audio id="scene2-audio-2" preload="auto">
+            <source src="Voice Guided Trial-The Prosecution-2 .mp3" type="audio/mpeg">
+        </audio>
+        <audio id="scene2-audio-3" preload="auto">
+            <source src="Voice Guided Trial-The Prosecution-3.mp3" type="audio/mpeg">
+        </audio>
+        <div id="intro-view" class="intro-container">
+            <img src="introduction.png" alt="Virtual Courtroom" class="intro-hero-image">
+            <div class="intro-content">
+                <div class="result-icon neutral" style="margin-bottom: 1.5rem;">
+                    <i data-lucide="scale" style="width: 40px; height: 40px;"></i>
+                </div>
+                <h1 class="result-title">Welcome to Miracle Court</h1>
+                <p class="result-text" style="max-width: 500px; margin: 0 auto 1.75rem auto;">
+                    Welcome to the Virtual Courtroom. You are the presiding judge. You will be presented with high-pressure
+                    scenarios, volatile evidence, and last-minute motions.
+                    <br><br>
+                    Evaluate the facts carefully. Your rulings will have immediate consequences.
+                </p>
+
+                <!-- Audio Buttons -->
+                <div class="audio-btn-group" style="flex-direction: column;">
+                    <div class="audio-btn-wrapper">
+                        <button class="audio-btn" id="audio-btn-1" data-audio="intro-audio-1">
+                            <div class="audio-btn-icon"><i data-lucide="play" style="width:18px;height:18px;"></i></div>
+                            <span class="audio-btn-label">Listen to Introduction</span>
+                        </button>
+                        <div class="reflection-panel" id="audio-btn-1-reflection">
+                            <h4><i data-lucide="book-open" style="width:16px;height:16px;"></i> Reflection</h4>
+                            <p>[Placeholder: What initial thoughts or feelings came up for you as you heard this introduction?]</p>
+                        </div>
+                    </div>
+                    <div class="audio-btn-wrapper">
+                        <button class="audio-btn" id="audio-btn-2" data-audio="intro-audio-2">
+                            <div class="audio-btn-icon"><i data-lucide="play" style="width:18px;height:18px;"></i></div>
+                            <span class="audio-btn-label">Listen for Instructions</span>
+                        </button>
+                        <div class="reflection-panel" id="audio-btn-2-reflection">
+                            <h4><i data-lucide="book-open" style="width:16px;height:16px;"></i> Reflection</h4>
+                            <p>[Placeholder: Are you feeling ready to take on the role of the judge? What is your biggest hesitation?]</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="reset-btn" id="start-btn">
+                    <i data-lucide="gavel" style="width: 20px; height: 20px;"></i> Continue
+                </button>
+            </div>
+        </div>
+
+
+
+        <!-- Scene 2: Prosecution Phase -->
+        <div id="scene2-view">
+            <img src="prosecution.png" alt="Prosecution Phase" class="scene-bg-image">
+            <div class="scene-content">
+                <div class="header-section scene-header-dark">
+                    <div class="pill-badge"><i data-lucide="mic" style="width: 16px; height: 16px;"></i> Scene 2</div>
+                    <h1>Prosecution Phase</h1>
+                    <p class="subtitle">You are called to the witness stand. How do you step into your truth?</p>
+                </div>
+
+            <div class="scenario-card">
+                <p class="scenario-text">
+                    This phase marks the transition from observer to active participant as you enter the Miracle Court
+                    courtroom to deliver your testimony. Under the guidance of the prosecutor, you are invited to move
+                    to the witness stand, take an oath, and speak your truth in a safe, structured environment.
+                    <br><br>
+                    It is a dedicated space for you to detail the specific wrongs committed, the injuries you've
+                    suffered, and the emotional impact these events have had on your life.
+                    <br><br>
+                    The prosecutor leans forward gently: <em>"In your own words, whenever you're ready."</em>
+                    The room is completely silent. This is your moment.
+                </p>
+                <div class="audio-btn-group" style="margin-top: 1.5rem; flex-direction: column;">
+                    <div class="audio-btn-wrapper">
+                        <button class="audio-btn" id="scene2-audio-btn-1" data-audio="scene2-audio-1">
+                            <div class="audio-btn-icon"><i data-lucide="play" style="width:16px;height:16px;"></i></div>
+                            <span class="audio-btn-label">Step One</span>
+                        </button>
+                        <div class="reflection-panel" id="scene2-audio-btn-1-reflection">
+                            <h4><i data-lucide="book-open" style="width:16px;height:16px;"></i> Reflection</h4>
+                            <p>[Placeholder: What physical sensations arose in your body while listening to Step One?]</p>
+                        </div>
+                    </div>
+                    <div class="audio-btn-wrapper">
+                        <button class="audio-btn" id="scene2-audio-btn-2" data-audio="scene2-audio-2">
+                            <div class="audio-btn-icon"><i data-lucide="play" style="width:16px;height:16px;"></i></div>
+                            <span class="audio-btn-label">Step Two</span>
+                        </button>
+                        <div class="reflection-panel" id="scene2-audio-btn-2-reflection">
+                            <h4><i data-lucide="book-open" style="width:16px;height:16px;"></i> Reflection</h4>
+                            <p>[Placeholder: What memory or emotion felt most prominent during Step Two?]</p>
+                        </div>
+                    </div>
+                    <div class="audio-btn-wrapper">
+                        <button class="audio-btn" id="scene2-audio-btn-3" data-audio="scene2-audio-3">
+                            <div class="audio-btn-icon"><i data-lucide="play" style="width:16px;height:16px;"></i></div>
+                            <span class="audio-btn-label">Step Three</span>
+                        </button>
+                        <div class="reflection-panel" id="scene2-audio-btn-3-reflection">
+                            <h4><i data-lucide="book-open" style="width:16px;height:16px;"></i> Reflection</h4>
+                            <p>[Placeholder: How did the conclusion of Step Three shift your perspective?]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="choices-section" style="display: flex; justify-content: center; margin-top: 2rem;">
+                <button class="reset-btn" id="scene2-direct-continue-btn" style="background: var(--primary); color: white; border-color: var(--primary); font-size: 1.125rem; padding: 1rem 3rem;">
+                    Restart Preview <i data-lucide="rotate-ccw" style="width: 20px; height: 20px;"></i>
+                </button>
+            </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            lucide.createIcons();
+
+            const wrapper = document.getElementById('virtual-court-sim-101');
+            if (!wrapper) return;
+
+            const introView = wrapper.querySelector('#intro-view');
+            const scene2View = wrapper.querySelector('#scene2-view');
+            const scene3View = wrapper.querySelector('#scene3-view');
+            const scene4View = wrapper.querySelector('#scene4-view');
+            const scene5View = wrapper.querySelector('#scene5-view');
+            const scene6View = wrapper.querySelector('#scene6-view');
+            const scene2ResultView = wrapper.querySelector('#scene2-result-view');
+            const guiltyResultView = wrapper.querySelector('#guilty-result-view');
+            const punishmentPartTwoView = wrapper.querySelector('#punishment-part-two-view');
+            const finalJudgmentView = wrapper.querySelector('#final-judgment-view');
+            const finalJudgmentPartTwoView = wrapper.querySelector('#final-judgment-part-two-view');
+            const finalJudgmentPartThreeView = wrapper.querySelector('#final-judgment-part-three-view');
+            const finalVerdictView = wrapper.querySelector('#final-verdict-view');
+            const reflectionQuestionsView = wrapper.querySelector('#reflection-questions-view');
+            const startBtn = wrapper.querySelector('#start-btn');
+
+            const introAudio1 = document.getElementById('intro-audio-1');
+            const introAudio2 = document.getElementById('intro-audio-2');
+            const scene2Audio1 = document.getElementById('scene2-audio-1');
+            const scene2Audio2 = document.getElementById('scene2-audio-2');
+            const scene2Audio3 = document.getElementById('scene2-audio-3');
+            const scene3Audio1 = document.getElementById('scene3-audio-1');
+            const scene3Audio2 = document.getElementById('scene3-audio-2');
+            const scene3Audio3 = document.getElementById('scene3-audio-3');
+            const scene4Audio1 = document.getElementById('scene4-audio-1');
+            const scene4Audio2 = document.getElementById('scene4-audio-2');
+            const scene4Audio3 = document.getElementById('scene4-audio-3');
+            const scene5Audio1 = document.getElementById('scene5-audio-1');
+            const scene5Audio2 = document.getElementById('scene5-audio-2');
+            const scene5Audio3 = document.getElementById('scene5-audio-3');
+            const scene6Audio1 = document.getElementById('scene6-audio-1');
+            const scene6Audio2 = document.getElementById('scene6-audio-2');
+            const scene6Audio3 = document.getElementById('scene6-audio-3');
+            const punishmentAudio1 = document.getElementById('punishment-audio-1');
+            const punishmentAudio2 = document.getElementById('punishment-audio-2');
+            const punishmentAudio3 = document.getElementById('punishment-audio-3');
+            const punishmentAudio4 = document.getElementById('punishment-audio-4');
+            const punishmentAudio5 = document.getElementById('punishment-audio-5');
+            const punishmentAudio6 = document.getElementById('punishment-audio-6');
+            const finalJudgmentAudio1 = document.getElementById('final-judgment-audio-1');
+            const finalJudgmentAudio2 = document.getElementById('final-judgment-audio-2');
+            const finalJudgmentAudio3 = document.getElementById('final-judgment-audio-3');
+            const finalJudgmentAudio4 = document.getElementById('final-judgment-audio-4');
+            const finalJudgmentAudio5 = document.getElementById('final-judgment-audio-5');
+            const finalJudgmentAudio6 = document.getElementById('final-judgment-audio-6');
+            const finalJudgmentAudio7 = document.getElementById('final-judgment-audio-7');
+            const finalJudgmentAudio8 = document.getElementById('final-judgment-audio-8');
+            const finalJudgmentAudio9 = document.getElementById('final-judgment-audio-9');
+            const finalVerdictAudio1 = document.getElementById('final-verdict-audio-1');
+            const allIntroAudios = [introAudio1, introAudio2, scene2Audio1, scene2Audio2, scene2Audio3, scene3Audio1, scene3Audio2, scene3Audio3, scene4Audio1, scene4Audio2, scene4Audio3, scene5Audio1, scene5Audio2, scene5Audio3, scene6Audio1, scene6Audio2, scene6Audio3, punishmentAudio1, punishmentAudio2, punishmentAudio3, punishmentAudio4, punishmentAudio5, punishmentAudio6, finalJudgmentAudio1, finalJudgmentAudio2, finalJudgmentAudio3, finalJudgmentAudio4, finalJudgmentAudio5, finalJudgmentAudio6, finalJudgmentAudio7, finalJudgmentAudio8, finalJudgmentAudio9, finalVerdictAudio1];
+
+            // Helper: hide all views
+            function hideAll() {
+                [introView, scene2View, scene3View, scene4View, scene5View, scene6View, scene2ResultView, guiltyResultView, punishmentPartTwoView, finalJudgmentView, finalJudgmentPartTwoView, finalJudgmentPartThreeView, finalVerdictView, reflectionQuestionsView].forEach(v => {
+                    if (v) { v.classList.remove('active'); v.style.display = ''; }
+                });
+                if (introView) introView.classList.add('hidden');
+            }
+
+            // Audio play/pause toggle logic
+            function setupAudioBtn(btnId, audio) {
+                const btn = document.getElementById(btnId);
+                if (!btn || !audio) return;
+                const iconEl = btn.querySelector('[data-lucide]');
+
+                function setPlaying(isPlaying) {
+                    if (isPlaying) {
+                        btn.classList.add('playing');
+                        if (iconEl) { iconEl.setAttribute('data-lucide', 'pause'); lucide.createIcons({ nodes: [iconEl] }); }
+                    } else {
+                        btn.classList.remove('playing');
+                        if (iconEl) { iconEl.setAttribute('data-lucide', 'play'); lucide.createIcons({ nodes: [iconEl] }); }
+                    }
+                }
+
+                btn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        allIntroAudios.forEach(a => { if (a && a !== audio) { a.pause(); a.currentTime = 0; } });
+                        document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                        document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); lucide.createIcons({ nodes: [i] }); });
+                        audio.play();
+                        setPlaying(true);
+                        
+                        // Show reflection panel instantly when they start listening
+                        const reflectionPanel = document.getElementById(btnId + '-reflection');
+                        if (reflectionPanel) {
+                            reflectionPanel.style.display = 'block';
+                            // Small delay to allow display:block to apply before animating opacity
+                            setTimeout(() => {
+                                reflectionPanel.classList.add('visible');
+                            }, 50);
+                        }
+                    } else {
+                        audio.pause();
+                        setPlaying(false);
+                    }
+                });
+
+                audio.addEventListener('ended', () => {
+                    setPlaying(false);
+                });
+            }
+
+            setupAudioBtn('audio-btn-1', introAudio1);
+            setupAudioBtn('audio-btn-2', introAudio2);
+            setupAudioBtn('scene2-audio-btn-1', scene2Audio1);
+            setupAudioBtn('scene2-audio-btn-2', scene2Audio2);
+            setupAudioBtn('scene2-audio-btn-3', scene2Audio3);
+            setupAudioBtn('scene3-audio-btn-1', scene3Audio1);
+            setupAudioBtn('scene3-audio-btn-2', scene3Audio2);
+            setupAudioBtn('scene3-audio-btn-3', scene3Audio3);
+            setupAudioBtn('scene4-audio-btn-1', scene4Audio1);
+            setupAudioBtn('scene4-audio-btn-2', scene4Audio2);
+            setupAudioBtn('scene4-audio-btn-3', scene4Audio3);
+            setupAudioBtn('scene5-audio-btn-1', scene5Audio1);
+            setupAudioBtn('scene5-audio-btn-2', scene5Audio2);
+            setupAudioBtn('scene5-audio-btn-3', scene5Audio3);
+            setupAudioBtn('scene6-audio-btn-1', scene6Audio1);
+            setupAudioBtn('scene6-audio-btn-2', scene6Audio2);
+            setupAudioBtn('scene6-audio-btn-3', scene6Audio3);
+            setupAudioBtn('punishment-audio-btn-1', punishmentAudio1);
+            setupAudioBtn('punishment-audio-btn-2', punishmentAudio2);
+            setupAudioBtn('punishment-audio-btn-3', punishmentAudio3);
+            setupAudioBtn('punishment-audio-btn-4', punishmentAudio4);
+            setupAudioBtn('punishment-audio-btn-5', punishmentAudio5);
+            setupAudioBtn('punishment-audio-btn-6', punishmentAudio6);
+            setupAudioBtn('final-judgment-audio-btn-1', finalJudgmentAudio1);
+            setupAudioBtn('final-judgment-audio-btn-2', finalJudgmentAudio2);
+            setupAudioBtn('final-judgment-audio-btn-3', finalJudgmentAudio3);
+            setupAudioBtn('final-judgment-audio-btn-4', finalJudgmentAudio4);
+            setupAudioBtn('final-judgment-audio-btn-5', finalJudgmentAudio5);
+            setupAudioBtn('final-judgment-audio-btn-6', finalJudgmentAudio6);
+            setupAudioBtn('final-judgment-audio-btn-7', finalJudgmentAudio7);
+            setupAudioBtn('final-judgment-audio-btn-8', finalJudgmentAudio8);
+            setupAudioBtn('final-judgment-audio-btn-9', finalJudgmentAudio9);
+            setupAudioBtn('final-verdict-audio-btn-1', finalVerdictAudio1);
+
+            // Start button: intro → scene 2
+            if (startBtn) {
+                startBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    introView.classList.add('hidden');
+                    scene2View.classList.add('active');
+                });
+            }
+
+            // ── SCENE 2 LOGIC ──
+            const scene2ResultData = {
+                'prepared': {
+                    title: 'Clarity Creates Power',
+                    text: 'Your structured, detailed statement lands with precision. The facts are undeniable. The court follows your account easily, and the prosecutor builds a compelling case around your clear, documented truth. Structure is a form of strength.',
+                    icon: 'file-check', type: 'success', badge: 'Grounded & Prepared'
+                },
+                'heart': {
+                    title: 'Authentic Truth Moves Rooms',
+                    text: 'Your unscripted words carry a weight that no document can replicate. The jury leans in. The prosecutor pauses. Speaking your pain authentically creates a human connection that is impossible to dismiss. Your voice — as it is — is enough.',
+                    icon: 'heart', type: 'neutral', badge: 'Courageous & Authentic'
+                },
+                'pause': {
+                    title: 'Wisdom Knows When to Breathe',
+                    text: 'Taking a moment is not weakness — it is wisdom. You grounded yourself, collected your thoughts, and then delivered your testimony with full presence. The court respected the pause. What you said next carried even more weight because of it.',
+                    icon: 'shield', type: 'success', badge: 'Centered & Resilient'
+                }
+            };
+
+            wrapper.querySelectorAll('[data-scene2-result]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const key = e.currentTarget.getAttribute('data-scene2-result');
+                    const data = scene2ResultData[key];
+
+                    wrapper.querySelector('#scene2-result-title').textContent = data.title;
+                    wrapper.querySelector('#scene2-result-text').textContent = data.text;
+                    wrapper.querySelector('#scene2-result-badge').textContent = data.badge;
+
+                    const iconBox = wrapper.querySelector('#scene2-result-icon-box');
+                    iconBox.className = `result-icon ${data.type}`;
+
+                    const badgeEl = wrapper.querySelector('#scene2-result-badge');
+                    if (data.type === 'success') badgeEl.style.color = '#16A34A';
+                    if (data.type === 'neutral') badgeEl.style.color = 'var(--accent)';
+
+                    const iconEl = wrapper.querySelector('#scene2-result-lucide');
+                    iconEl.setAttribute('data-lucide', data.icon);
+                    lucide.createIcons({ root: wrapper });
+
+                    scene2View.classList.remove('active');
+                    scene2ResultView.classList.add('active');
+                });
+            });
+
+            // Scene 2 reset → back to intro
+            wrapper.querySelector('#scene2-reset-btn').addEventListener('click', () => {
+                scene2ResultView.classList.remove('active');
+                scene2View.classList.remove('active');
+                introView.classList.remove('hidden');
+                lucide.createIcons({ root: wrapper });
+            });
+
+            // Scene 2 continue → placeholder for next scene
+            const scene2ContinueBtn = wrapper.querySelector('#scene2-continue-btn');
+            if (scene2ContinueBtn) {
+                scene2ContinueBtn.addEventListener('click', () => {
+                    alert('Ready for Scene 3? We can build that next!');
+                });
+            }
+
+            // Scene 2 direct continue → Intro View (Restart Preview)
+            const scene2DirectContinueBtn = wrapper.querySelector('#scene2-direct-continue-btn');
+            if (scene2DirectContinueBtn) {
+                scene2DirectContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    scene2View.classList.remove('active');
+                    introView.classList.remove('hidden');
+                });
+            }
+
+            // Scene 3 direct continue → Scene 4
+            const scene3DirectContinueBtn = wrapper.querySelector('#scene3-direct-continue-btn');
+            if (scene3DirectContinueBtn) {
+                scene3DirectContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    scene3View.classList.remove('active');
+                    scene4View.classList.add('active');
+                });
+            }
+
+            // Scene 4 direct continue → Scene 5
+            const scene4DirectContinueBtn = wrapper.querySelector('#scene4-direct-continue-btn');
+            if (scene4DirectContinueBtn) {
+                scene4DirectContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    scene4View.classList.remove('active');
+                    scene5View.classList.add('active');
+                });
+            }
+
+            // Scene 5 direct continue → Scene 6
+            const scene5DirectContinueBtn = wrapper.querySelector('#scene5-direct-continue-btn');
+            if (scene5DirectContinueBtn) {
+                scene5DirectContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    scene5View.classList.remove('active');
+                    scene6View.classList.add('active');
+                });
+            }
+
+            // Scene 6 buttons → Final result screens
+            const guiltyBtn = wrapper.querySelector('#verdict-guilty-btn');
+            if (guiltyBtn) {
+                guiltyBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    scene6View.classList.remove('active');
+                    guiltyResultView.classList.add('active');
+                });
+            }
+
+            const guiltyContinueBtn = wrapper.querySelector('#guilty-continue-btn');
+            if (guiltyContinueBtn) {
+                guiltyContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    guiltyResultView.classList.remove('active');
+                    punishmentPartTwoView.classList.add('active');
+                });
+            }
+
+            const punishmentPartTwoRestartBtn = wrapper.querySelector('#punishment-part-two-restart-btn');
+            if (punishmentPartTwoRestartBtn) {
+                punishmentPartTwoRestartBtn.addEventListener('click', () => {
+                    punishmentPartTwoView.classList.remove('active');
+                    introView.classList.remove('hidden');
+                });
+            }
+
+            const notGuiltyBtn = wrapper.querySelector('#verdict-not-guilty-btn');
+            if (notGuiltyBtn) {
+                notGuiltyBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    scene6View.classList.remove('active');
+                    finalJudgmentView.classList.add('active');
+                });
+            }
+
+            const finalJudgmentContinueBtn = wrapper.querySelector('#final-judgment-continue-btn');
+            if (finalJudgmentContinueBtn) {
+                finalJudgmentContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    finalJudgmentView.classList.remove('active');
+                    finalJudgmentPartTwoView.classList.add('active');
+                });
+            }
+
+            const finalJudgmentPartTwoContinueBtn = wrapper.querySelector('#final-judgment-part-two-continue-btn');
+            if (finalJudgmentPartTwoContinueBtn) {
+                finalJudgmentPartTwoContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    finalJudgmentPartTwoView.classList.remove('active');
+                    finalJudgmentPartThreeView.classList.add('active');
+                });
+            }
+
+            const finalJudgmentPartThreeContinueBtn = wrapper.querySelector('#final-judgment-part-three-continue-btn');
+            if (finalJudgmentPartThreeContinueBtn) {
+                finalJudgmentPartThreeContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    finalJudgmentPartThreeView.classList.remove('active');
+                    finalVerdictView.classList.add('active');
+                });
+            }
+
+            const finalVerdictContinueBtn = wrapper.querySelector('#final-verdict-continue-btn');
+            if (finalVerdictContinueBtn) {
+                finalVerdictContinueBtn.addEventListener('click', () => {
+                    allIntroAudios.forEach(a => { if (a) { a.pause(); a.currentTime = 0; } });
+                    document.querySelectorAll('.audio-btn').forEach(b => b.classList.remove('playing'));
+                    document.querySelectorAll('.audio-btn [data-lucide]').forEach(i => { i.setAttribute('data-lucide', 'play'); });
+                    lucide.createIcons({ root: wrapper });
+
+                    finalVerdictView.classList.remove('active');
+                    reflectionQuestionsView.classList.add('active');
+                });
+            }
+
+            const reflectionQuestionsRestartBtn = wrapper.querySelector('#reflection-questions-restart-btn');
+            if (reflectionQuestionsRestartBtn) {
+                reflectionQuestionsRestartBtn.addEventListener('click', () => {
+                    reflectionQuestionsView.classList.remove('active');
+                    introView.classList.remove('hidden');
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>
