@@ -1,0 +1,485 @@
+<!-- CCOS Showroom Embed - v1.0 -->
+<!-- External Dependencies -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<div id="ccos-showroom-a7d8e9" class="ccos-embed">
+    <style>
+#ccos-showroom-a7d8e9 {
+  /* 1. RESET FIRST */
+  all: initial; 
+  box-sizing: border-box; 
+  display: block; 
+  background-color: transparent;
+
+  /* 2. BASE STYLES NEXT */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #1e293b;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+#ccos-showroom-a7d8e9 *, 
+#ccos-showroom-a7d8e9 *::before, 
+#ccos-showroom-a7d8e9 *::after {
+  box-sizing: inherit;
+}
+
+/* DEFAULT NAV HIDING */
+#ccos-showroom-a7d8e9 header,
+#ccos-showroom-a7d8e9 footer,
+#ccos-showroom-a7d8e9 nav {
+  display: none !important;
+}
+
+#ccos-showroom-a7d8e9 {
+            /* West Coast Tech Vibe: Clean, airy, systems-driven */
+            --primary: #C84C69; /* Rose Pink */
+            --primary-light: #fce8ed; 
+            --accent: #f59e0b; /* Sunset Amber */
+            --text: #1e293b; /* Deep Slate */
+            --text-light: #475569;
+            --bg: #f8fafc;
+            --bg-alt: #ffffff;
+            --border: #e2e8f0;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+#ccos-showroom-a7d8e9 { /* Body attributes skipped, integrated in base rules */
+            font-family: var(--font-sans);
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+#ccos-showroom-a7d8e9 .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* 1. HERO - CENTERED */
+#ccos-showroom-a7d8e9 .hero {
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 100%);
+        }
+        
+#ccos-showroom-a7d8e9 .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--primary);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+
+#ccos-showroom-a7d8e9 .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin: 0 0 1.5rem 0;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+        
+#ccos-showroom-a7d8e9 .hero h1 span {
+            color: var(--primary);
+            position: relative;
+            white-space: nowrap;
+            z-index: 1; /* Ensures the underline stays above the hero background */
+        }
+
+#ccos-showroom-a7d8e9 .hero h1 span::after {
+            content: '';
+            position: absolute;
+            left: -5%;
+            bottom: -8px;
+            width: 110%;
+            height: 24px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 24' preserveAspectRatio='none'%3E%3Cpath d='M3,18 Q25,4 55,10 T97,14' fill='none' stroke='black' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+            opacity: 0.85;
+            z-index: -1;
+        }
+
+#ccos-showroom-a7d8e9 .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+        }
+
+        /* 2. INTERACTIVE EMBED */
+#ccos-showroom-a7d8e9 .simulator-section {
+            padding: 0 2rem 6rem;
+            background: linear-gradient(to bottom, #ffffff 50%, var(--bg) 50%);
+        }
+
+#ccos-showroom-a7d8e9 .iframe-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--bg-alt);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        
+#ccos-showroom-a7d8e9 .iframe-wrapper iframe {
+            width: 100%;
+            height: 850px;
+            border: none;
+            display: block;
+        }
+
+        /* 3. CONTENT BLOCK - THE MAGIC */
+#ccos-showroom-a7d8e9 .content-block {
+            padding: 5rem 0;
+            background: var(--bg);
+        }
+
+#ccos-showroom-a7d8e9 .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+#ccos-showroom-a7d8e9 .content-image {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+#ccos-showroom-a7d8e9 .content-image i {
+            color: var(--primary);
+        }
+
+#ccos-showroom-a7d8e9 .content-text h2 {
+            font-size: 2.5rem;
+            margin: 0 0 1.5rem 0;
+            line-height: 1.2;
+        }
+
+#ccos-showroom-a7d8e9 .content-text p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        /* 4. FEATURES LIST - BUSINESS IMPACT */
+#ccos-showroom-a7d8e9 .features {
+            padding: 6rem 0;
+            background: white;
+        }
+
+#ccos-showroom-a7d8e9 .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+        }
+
+#ccos-showroom-a7d8e9 .section-header h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+#ccos-showroom-a7d8e9 .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+#ccos-showroom-a7d8e9 .feature-card {
+            background: var(--bg);
+            padding: 2.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            text-align: left;
+        }
+
+#ccos-showroom-a7d8e9 .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+#ccos-showroom-a7d8e9 .feature-card h3 {
+            font-size: 1.25rem;
+            margin: 0 0 1rem 0;
+        }
+
+#ccos-showroom-a7d8e9 .feature-card p {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* 5. SPEAKER BIO */
+#ccos-showroom-a7d8e9 .bio-section {
+            padding: 5rem 0;
+            background: var(--bg);
+        }
+
+#ccos-showroom-a7d8e9 .bio-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 4rem;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 4rem;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+#ccos-showroom-a7d8e9 .bio-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+#ccos-showroom-a7d8e9 .bio-text h3 {
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+#ccos-showroom-a7d8e9 .bio-title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+#ccos-showroom-a7d8e9 .bio-text p {
+            color: var(--text-light);
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 6. CTA / LEAD MAGNET */
+#ccos-showroom-a7d8e9 .cta-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, #9f364f 100%);
+            color: white;
+            text-align: center;
+        }
+
+#ccos-showroom-a7d8e9 .cta-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+#ccos-showroom-a7d8e9 .cta-section h2 {
+            font-size: 2.5rem;
+            margin: 0 0 1.5rem 0;
+        }
+
+#ccos-showroom-a7d8e9 .cta-section p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 2.5rem;
+        }
+
+#ccos-showroom-a7d8e9 .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            gap: 0.5rem;
+            border: none;
+        }
+
+#ccos-showroom-a7d8e9 .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+#ccos-showroom-a7d8e9 .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+        }
+
+        @media (max-width: 768px) {
+#ccos-showroom-a7d8e9 .content-grid , #ccos-showroom-a7d8e9 .features-grid , #ccos-showroom-a7d8e9 .bio-card {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+#ccos-showroom-a7d8e9 .hero h1 {
+                font-size: 2.5rem;
+            }
+#ccos-showroom-a7d8e9 .bio-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+
+    <!-- 1. HERO -->
+    <div role="region" class="hero">
+        <div class="container">
+            <div class="hero-badge">
+                <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+                By Learn with Jean
+            </div>
+            <h1>Make Your Course Material <span>Unforgettable</span></h1>
+            <p>Step into the courtroom below and experience what true intentional learning design feels like. It's time to stop relying on boring videos and static PDFs.</p>
+        </div>
+    </div>
+
+    <!-- 2. INTERACTIVE TEMPLATE GALLERY -->
+    <div role="region" class="simulator-section" style="padding-top: 2rem;">
+        
+        <!-- Template 1: Court Simulator -->
+        <div style="margin-bottom: 6rem;">
+            <div class="container" style="text-align: center; margin-bottom: 2rem; max-width: 1000px;">
+                <div class="hero-badge" style="background: var(--bg-alt); font-size: 1.125rem; padding: 0.75rem 1.5rem;">
+                    <i data-lucide="scale" style="width: 20px; height: 20px;"></i> 
+                    Template 1: Immersive Audio Simulator
+                </div>
+                <h2 style="font-size: 2.25rem; margin: 0 0 1rem 0;">Virtual Court Simulation</h2>
+                <p style="color: var(--text-light); margin: 0; text-align: left;">Put learners in the hot seat with high-stakes decision-making and audio-layered pacing.</p>
+            </div>
+            
+            <div class="iframe-wrapper">
+                <iframe src="virtual-court-simulator-preview.html" title="Virtual Court Simulation"></iframe>
+            </div>
+        </div>
+
+        <!-- Template 2: Flipcards -->
+        <div>
+            <div class="container" style="text-align: center; margin-bottom: 2rem; max-width: 1000px;">
+                <div class="hero-badge" style="background: var(--bg-alt); font-size: 1.125rem; padding: 0.75rem 1.5rem;">
+                    <i data-lucide="layers" style="width: 20px; height: 20px;"></i> 
+                    Template 2: Dynamic Flipcards
+                </div>
+                <h2 style="font-size: 2.25rem; margin: 0 0 1rem 0;">Go Beyond Multiple Choice</h2>
+                <p style="color: var(--text-light); margin: 0; text-align: left;">Traditional multiple-choice quizzes test memory <em>after</em> learning. Dynamic flipcards integrate active recall <em>into</em> the discovery process. By forcing the learner to guess the answer before physically flipping the card, you trigger the "generation effect"—a psychological phenomenon that dramatically increases long-term retention compared to passively reading a PDF or clicking A, B, C, or D.</p>
+            </div>
+            
+            <div class="iframe-wrapper">
+                <iframe src="../my-content/default-company/my-courses/ai-for-course-creators/module-one-ai-for-beginner-course-creators/five-ways-ai-saves-time/five-ways-ai-saves-time.html" title="AI Flipcard Template"></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 3. CONTENT BLOCK -->
+    <div role="region" class="content-block">
+        <div class="container">
+            <div class="content-grid">
+                <div class="content-text">
+                    <h2>The Method Behind the Magic</h2>
+                    <p>When your dream clients interact with the simulator above, they aren't just reading—they are <strong>participating</strong>. The difference in retention and engagement is night and day.</p>
+                    <p>Notice the intentional pacing, the high-stakes audio immersion, and the carefully placed reflection prompts. This forces the learner out of passive consumption and into active critical thinking, making the material stick permanently.</p>
+                </div>
+                <div class="content-image">
+                    <i data-lucide="layers" style="width: 120px; height: 120px; opacity: 0.8;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. FEATURES / BUSINESS IMPACT -->
+    <div role="region" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Business Impact</h2>
+                <p style="color: var(--text-light); font-size: 1.125rem;">Transforming your courses into dynamic experiences doesn't just help the learner—it completely shifts your business positioning.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="trending-up"></i></div>
+                    <h3>Higher Completion Rates</h3>
+                    <p>When students are actively involved in the outcome, they don't drop off. Gamified, immersive pacing guarantees they stick around until the end.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="star"></i></div>
+                    <h3>Premium Brand Authority</h3>
+                    <p>Shatter the perception that online courses are just recorded Zoom calls. This level of design commands higher prices and instant respect.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i data-lucide="message-circle"></i></div>
+                    <h3>Rave Reviews & Referrals</h3>
+                    <p>Students who experience transformations this powerful become your biggest advocates. They don't just learn—they feel an emotional shift.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. SPEAKER BIO -->
+    <div role="region" class="bio-section">
+        <div class="container">
+            <div class="bio-card">
+                <div class="bio-image">
+                    <!-- Placeholder icon until an image is loaded -->
+                    <i data-lucide="user" style="width: 80px; height: 80px;"></i>
+                </div>
+                <div class="bio-text">
+                    <h3>Hello, I'm Jean.</h3>
+                    <span class="bio-title">Learning Design Technology Consultant</span>
+                    <p>Based in the New York City metro area, I specialize in the structure and strategy behind impactful online learning. I believe a great course is more than just recorded videos; it’s a thoughtfully designed experience that transforms how information is delivered and understood.</p>
+                    <p>As a Thinkific Expert, I combine a collaborative, easygoing approach with a rigorous, systems-driven method to help you turn your expertise into a deeply engaging digital product. Whether you are a course creator or an established business, I help you build training programs that move beyond the "standard" to create a lasting, transformative impression on your learners.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. CTA SECTION -->
+    <div role="region" class="cta-section">
+        <div class="cta-container">
+            <h2>Ready to Elevate Your Course?</h2>
+            <p>If you're tired of piecing together basic videos and PDFs, let's build something unforgettable. Let's design an intentional learning experience that your students will rave about.</p>
+            <a href="https://meetings.hubspot.com/jean49" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <i data-lucide="calendar"></i>
+                Book Your Strategy Call
+            </a>
+        </div>
+    </div>
+
+    
+
+    <script>
+        (function() {
+            const EMBED_ROOT = document.getElementById('ccos-showroom-a7d8e9');
+            // Check if lucide exists to avoid errors on host pages that might conflict
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        })();
+    </script>
+</div>
+<!-- End CCOS Showroom Embed -->

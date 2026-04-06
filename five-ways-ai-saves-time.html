@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Ways AI Saves Time</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-front: rgba(255, 255, 255, 0.04);
+            --card-back: rgba(59, 130, 246, 0.15);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: radial-gradient(circle at top right, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+        }
+
+        header {
+            text-align: center;
+            margin: 4rem 2rem 2rem;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        p.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .flip-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem;
+            box-sizing: border-box;
+            margin-bottom: 4rem;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 350px;
+            perspective: 1200px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2.5rem;
+            box-sizing: border-box;
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .flip-card-front {
+            background: var(--card-front);
+            z-index: 2;
+        }
+
+        .flip-card-back {
+            background: var(--card-back);
+            box-shadow: inset 0 0 40px rgba(139, 92, 246, 0.1);
+            transform: rotateY(180deg);
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        .card-icon {
+            margin-bottom: 1.5rem;
+            line-height: 1;
+            color: #f8fafc;
+        }
+
+        .card-number {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.15);
+        }
+
+        .front-text {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--text-main);
+        }
+
+        .back-text {
+            font-size: 1.15rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+        
+        strong {
+            color: #d8b4fe;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 24px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .hint i {
+            transition: transform 0.3s ease;
+        }
+
+        .flip-card:hover .hint i {
+            transform: translateX(5px);
+        }
+
+        /* Front Icons mapping */
+        .icon-front, .icon-back {
+            width: 56px;
+            height: 56px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.25rem; }
+            .flip-card { height: 320px; }
+            .flip-card-front, .flip-card-back { padding: 1.5rem; }
+            .front-text { font-size: 1.15rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>5 Ways AI Rescues Your Time</h1>
+        <p class="subtitle">Manual tasks slow down your launch. Flip to see how AI lifts the heavy weight off your shoulders.</p>
+    </header>
+
+    <div class="flip-card-grid">
+        <!-- Card 1 -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="card-number">01</div>
+                    <div class="card-icon"><i data-lucide="lightbulb" class="icon-front"></i></div>
+                    <div class="front-text">Spending hours staring at a blank page trying to come up with topics?</div>
+                    <div class="hint">Click to flip <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="card-icon"><i data-lucide="rocket" class="icon-back" style="color:#d8b4fe"></i></div>
+                    <div class="back-text"><strong>Idea Generation</strong> Use AI to brainstorm 50 highly relevant topic ideas in 10 seconds. You merely curate the best one instead of starting from zero.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="card-number">02</div>
+                    <div class="card-icon"><i data-lucide="list" class="icon-front"></i></div>
+                    <div class="front-text">Struggling to logically structure your modules, chapters, and lessons?</div>
+                    <div class="hint">Click to flip <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="card-icon"><i data-lucide="sparkles" class="icon-back" style="color:#d8b4fe"></i></div>
+                    <div class="back-text"><strong>Outlining</strong> Provide your learning objective, and AI can instantly build a comprehensive curriculum outline tailored to your learners' journey.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="card-number">03</div>
+                    <div class="card-icon"><i data-lucide="pen-tool" class="icon-front"></i></div>
+                    <div class="front-text">Taking days to draft out detailed lesson scripts and workbook copy?</div>
+                    <div class="hint">Click to flip <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="card-icon"><i data-lucide="zap" class="icon-back" style="color:#d8b4fe"></i></div>
+                    <div class="back-text"><strong>Drafting</strong> AI can rapidly generate the first "ugly" draft of your scripts. Save massive time by only needing to revise and inject your voice.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="card-number">04</div>
+                    <div class="card-icon"><i data-lucide="mail" class="icon-front"></i></div>
+                    <div class="front-text">Dreading the launch sequence and promotional emails that take forever?</div>
+                    <div class="hint">Click to flip <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="card-icon"><i data-lucide="target" class="icon-back" style="color:#d8b4fe"></i></div>
+                    <div class="back-text"><strong>Copywriting</strong> Act as your personal copywriter. Instantly draft a 5-day email sequence tailored precisely to your eager waitlist.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <div class="card-number">05</div>
+                    <div class="card-icon"><i data-lucide="bar-chart" class="icon-front"></i></div>
+                    <div class="front-text">Spending too much time formatting and summarizing points for a slide deck?</div>
+                    <div class="hint">Click to flip <i data-lucide="arrow-right" style="width:16px; height:16px;"></i></div>
+                </div>
+                <div class="flip-card-back">
+                    <div class="card-icon"><i data-lucide="star" class="icon-back" style="color:#d8b4fe"></i></div>
+                    <div class="back-text"><strong>Summarization</strong> Paste your final lesson script and ask AI to extract the key learning points in a bulleted format, ready to paste straight into your presentation.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
